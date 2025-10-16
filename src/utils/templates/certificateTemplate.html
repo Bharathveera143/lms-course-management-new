@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Certificate</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      padding: 50px;
+      background: linear-gradient(to right, #e0f2fe, #fef9c3);
+    }
+    .border {
+      border: 8px solid #1E3A8A;
+      padding: 30px;
+      height: 750px;
+      position: relative;
+    }
+    h1 { font-size: 48px; color: #1E3A8A; margin-bottom: 0; }
+    h2 { font-size: 36px; margin: 20px 0; }
+    p { font-size: 18px; }
+    .qr { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); width: 100px; height: 100px; }
+    .signature { position: absolute; bottom: 40px; right: 50px; width: 150px; }
+  </style>
+</head>
+<body>
+  <div class="border">
+    <img src="{{qrCode}}" class="qr" />
+    <h1>Certificate of Completion</h1>
+    <p>This certificate is proudly presented to</p>
+    <h2>{{studentName}}</h2>
+    <p>for successfully completing the course</p>
+    <h2>{{courseTitle}}</h2>
+    <p>Instructor: {{instructorName}}</p>
+    <p>Certificate ID: {{uniqueCode}}</p>
+  </div>
+</body>
+</html>
