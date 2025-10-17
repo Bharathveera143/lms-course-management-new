@@ -1,6 +1,6 @@
-import { Router } from "express";
-import { SubmissionController } from "../controllers/submission.controller";
-import { authenticateJWT } from "../middlewares/authMiddleware";
+import { Router } from 'express';
+import { SubmissionController } from '../controllers/submission.controller';
+import { authenticateJWT } from '../middlewares/authMiddleware';
 
 const router = Router();
 
@@ -61,7 +61,11 @@ const router = Router();
  *       401:
  *         description: Unauthorized (missing or invalid token)
  */
-router.post("/assignment/:assignmentId/course/:courseId/student/:studentId",authenticateJWT(["student"]),SubmissionController.submitAssignment);
+router.post(
+  '/assignment/:assignmentId/course/:courseId/student/:studentId',
+  authenticateJWT(['student']),
+  SubmissionController.submitAssignment,
+);
 
 /**
  * @swagger
@@ -108,7 +112,11 @@ router.post("/assignment/:assignmentId/course/:courseId/student/:studentId",auth
  *       401:
  *         description: Unauthorized (missing or invalid token)
  */
-router.post("/test/:testId/course/:courseId/student/:studentId",authenticateJWT(["student"]),SubmissionController.submitTest);
+router.post(
+  '/test/:testId/course/:courseId/student/:studentId',
+  authenticateJWT(['student']),
+  SubmissionController.submitTest,
+);
 
 /**
  * @swagger
@@ -151,6 +159,10 @@ router.post("/test/:testId/course/:courseId/student/:studentId",authenticateJWT(
  *       403:
  *         description: Forbidden (insufficient permission)
  */
-router.put("/evaluate/:submissionId",authenticateJWT(["instructor", "admin"]),SubmissionController.evaluate);
+router.put(
+  '/evaluate/:submissionId',
+  authenticateJWT(['instructor', 'admin']),
+  SubmissionController.evaluate,
+);
 
 export default router;

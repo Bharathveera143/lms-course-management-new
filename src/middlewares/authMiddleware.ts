@@ -1,43 +1,41 @@
-import { Request, Response, NextFunction } from "express";
-import jwt from "jsonwebtoken";
+import { Request, Response, NextFunction } from 'express';
+import jwt from 'jsonwebtoken';
 
 interface DecodedToken {
   id: string;
   email: string;
-  role: "admin" | "instructor" | "student";
+  role: 'admin' | 'instructor' | 'student';
 }
 
 export const authenticateJWT = (roles: string[] = []) => {
   return (req: Request, res: Response, next: NextFunction) => {
     try {
-      const authHeader = req.headers["authorization"];
+      const authHeader = req.headers['authorization'];
       if (!authHeader) {
-        return res.status(401).json({ error: "No token provided" });
+        return res.status(401).json({ error: 'No token provided' });
       }
 
-      const token = authHeader.split(" ")[1];
+      const token = authHeader.split(' ')[1];
       if (!token) {
-        return res.status(401).json({ error: "Invalid token format" });
+        return res.status(401).json({ error: 'Invalid token format' });
       }
 
       const decoded = jwt.verify(token, process.env.JWT_SECRET as string) as DecodedToken;
-      console.log("Decoded JWT:", decoded);
 
       (req as any).user = decoded;
 
-
       if (roles.length) {
-        const allowedRoles = roles.map(r => r.toLowerCase());
-        const userRole = (decoded.role || "").toLowerCase();
+        const allowedRoles = roles.map((r) => r.toLowerCase());
+        const userRole = (decoded.role || '').toLowerCase();
 
         if (!allowedRoles.includes(userRole)) {
-          return res.status(403).json({ error: "Forbidden: insufficient permission" });
+          return res.status(403).json({ error: 'Forbidden: insufficient permission' });
         }
       }
 
       next();
     } catch (err) {
-      return res.status(401).json({ error: "Token invalid or expired" });
+      return res.status(401).json({ error: 'Token invalid or expired' });
     }
   };
 };

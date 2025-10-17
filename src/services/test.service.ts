@@ -1,6 +1,6 @@
-import { TestModel,ITest } from "../models/test.Model";
-import { CreateTestDTO,UpdateTestDTO } from "../dtos/test.dto";
-import mongoose from "mongoose";
+import { TestModel, ITest } from '../models/test.Model';
+import { CreateTestDTO, UpdateTestDTO } from '../dtos/test.dto';
+import mongoose from 'mongoose';
 
 export class TestService {
   static async create(courseId: string, data: CreateTestDTO): Promise<ITest> {
@@ -16,12 +16,7 @@ export class TestService {
     return TestModel.insertMany(docs);
   }
 
-  static async getByCourse(
-    courseId: string,
-    page = 1,
-    limit = 20,
-    includeAnswers = false
-  ) {
+  static async getByCourse(courseId: string, page = 1, limit = 20, includeAnswers = false) {
     const skip = (page - 1) * limit;
     const filter = { course: new mongoose.Types.ObjectId(courseId) };
 
@@ -50,15 +45,17 @@ export class TestService {
   static async update(testId: string, payload: UpdateTestDTO) {
     // if options changed and correctAnswer present, ensure correctAnswer is within options
     const doc = await TestModel.findById(testId);
-    if (!doc) throw new Error("Test not found");
+    if (!doc) throw new Error('Test not found');
 
     if (payload.options) {
       if (payload.correctAnswer && !payload.options.includes(payload.correctAnswer)) {
-        throw new Error("correctAnswer must be one of options");
+        throw new Error('correctAnswer must be one of options');
       }
       // If options provided but correctAnswer not provided, ensure current correctAnswer still exists
       if (!payload.correctAnswer && !payload.options.includes(doc.correctAnswer)) {
-        throw new Error("current correctAnswer is not present in new options; provide correctAnswer");
+        throw new Error(
+          'current correctAnswer is not present in new options; provide correctAnswer',
+        );
       }
     }
 

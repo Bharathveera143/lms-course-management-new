@@ -1,6 +1,6 @@
-import { Router } from "express";
-import { QuizSubmissionController } from "../controllers/quizSubmission.controller";
-import { authenticateJWT } from "../middlewares/authMiddleware";
+import { Router } from 'express';
+import { QuizSubmissionController } from '../controllers/quizSubmission.controller';
+import { authenticateJWT } from '../middlewares/authMiddleware';
 
 const router = Router();
 
@@ -48,7 +48,7 @@ const router = Router();
  *       400:
  *         description: Error starting quiz attempt
  */
-router.post("/start", authenticateJWT(["student"]), QuizSubmissionController.startAttempt);
+router.post('/start', authenticateJWT(['student']), QuizSubmissionController.startAttempt);
 
 /**
  * @swagger
@@ -104,7 +104,7 @@ router.post("/start", authenticateJWT(["student"]), QuizSubmissionController.sta
  *       400:
  *         description: Error submitting quiz
  */
-router.post("/submit", authenticateJWT(["student"]), QuizSubmissionController.submit);
+router.post('/submit', authenticateJWT(['student']), QuizSubmissionController.submit);
 
 /**
  * @swagger
@@ -155,7 +155,7 @@ router.post("/submit", authenticateJWT(["student"]), QuizSubmissionController.su
  *       400:
  *         description: Error grading submission
  */
-router.post("/:id/grade", authenticateJWT(["instructor"]), QuizSubmissionController.grade);
+router.post('/:id/grade', authenticateJWT(['instructor']), QuizSubmissionController.grade);
 
 /**
  * @swagger
@@ -182,7 +182,7 @@ router.post("/:id/grade", authenticateJWT(["instructor"]), QuizSubmissionControl
  *       404:
  *         description: Submission not found
  */
-router.get("/:id", authenticateJWT(["instructor","student"]), QuizSubmissionController.getById);
+router.get('/:id', authenticateJWT(['instructor', 'student']), QuizSubmissionController.getById);
 
 /**
  * @swagger
@@ -228,6 +228,10 @@ router.get("/:id", authenticateJWT(["instructor","student"]), QuizSubmissionCont
  *                 limit:
  *                   type: number
  */
-router.get("/quiz/:quizId", authenticateJWT(["instructor","student"]), QuizSubmissionController.listByQuiz);
+router.get(
+  '/quiz/:quizId',
+  authenticateJWT(['instructor', 'student']),
+  QuizSubmissionController.listByQuiz,
+);
 
 export default router;

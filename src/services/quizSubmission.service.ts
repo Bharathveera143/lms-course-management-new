@@ -1,6 +1,6 @@
-import { QuizSubmissionModel,IQuizSubmission,IAnswer } from "../models/quizSubmission.Model";
-import { QuizModel } from "../models/quiz.Model";
-import { Types } from "mongoose";
+import { QuizSubmissionModel, IQuizSubmission, IAnswer } from '../models/quizSubmission.Model';
+import { QuizModel } from '../models/quiz.Model';
+import { Types } from 'mongoose';
 
 export class QuizSubmissionService {
   // Start a quiz attempt
@@ -8,7 +8,7 @@ export class QuizSubmissionService {
     quizId: string,
     studentId: string,
     courseId: string,
-    enrollmentId: string
+    enrollmentId: string,
   ): Promise<IQuizSubmission> {
     const existing = await QuizSubmissionModel.findOne({
       quiz: quizId,
@@ -35,17 +35,17 @@ export class QuizSubmissionService {
     courseId: string,
     enrollmentId: string,
     answers: IAnswer[],
-    finishTime?: Date
+    finishTime?: Date,
   ): Promise<IQuizSubmission> {
     const quiz = await QuizModel.findById(quizId);
-    if (!quiz) throw new Error("Quiz not found");
+    if (!quiz) throw new Error('Quiz not found');
 
     const submission = await QuizSubmissionModel.findOne({
       quiz: quizId,
       student: studentId,
       finishedAt: { $exists: false },
     });
-    if (!submission) throw new Error("No active submission found");
+    if (!submission) throw new Error('No active submission found');
 
     let totalMarks = 0;
     const qMap = new Map<string, any>();
@@ -54,14 +54,15 @@ export class QuizSubmissionService {
     const processedAnswers = answers.map((a) => {
       const q = qMap.get(a.questionId.toString());
       let marksObtained: number | undefined = undefined;
-      if (q?.kind === "mcq") {
+      if (q?.kind === 'mcq') {
         const correct = (q.correctOptionIndexes || []).sort();
         const selected = (a.selectedOptionIndexes || []).sort();
-        marksObtained = JSON.stringify(correct) === JSON.stringify(selected) ? q.maxMarks ?? 1 : 0;
+        marksObtained =
+          JSON.stringify(correct) === JSON.stringify(selected) ? (q.maxMarks ?? 1) : 0;
       } else {
         marksObtained = a.marksObtained ?? undefined;
       }
-      if (typeof marksObtained === "number") totalMarks += marksObtained;
+      if (typeof marksObtained === 'number') totalMarks += marksObtained;
       return { ...a, marksObtained };
     });
 
@@ -70,7 +71,7 @@ export class QuizSubmissionService {
     submission.answers = processedAnswers;
     submission.totalMarks = totalMarks;
     submission.passed = passed;
-    submission.graded = !quiz.questions.some((q) => q.kind !== "mcq");
+    submission.graded = !quiz.questions.some((q) => q.kind !== 'mcq');
     submission.finishedAt = finishTime ?? new Date();
 
     await submission.save();
@@ -80,10 +81,10 @@ export class QuizSubmissionService {
   // Manual grading
   static async grade(
     submissionId: string,
-    marksForAnswers: { questionId: string; marksObtained: number; feedback?: string }[]
+    marksForAnswers: { questionId: string; marksObtained: number; feedback?: string }[],
   ): Promise<IQuizSubmission> {
     const submission = await QuizSubmissionModel.findById(submissionId);
-    if (!submission) throw new Error("Submission not found");
+    if (!submission) throw new Error('Submission not found');
 
     const ansMap = new Map(submission.answers.map((a) => [a.questionId.toString(), a]));
     marksForAnswers.forEach((m) => {
@@ -92,12 +93,18 @@ export class QuizSubmissionService {
         a.marksObtained = m.marksObtained;
         a.feedback = m.feedback;
       } else {
-        submission.answers.push({ questionId: new Types.ObjectId(m.questionId), marksObtained: m.marksObtained, feedback: m.feedback });
+        submission.answers.push({
+          questionId: new Types.ObjectId(m.questionId),
+          marksObtained: m.marksObtained,
+          feedback: m.feedback,
+        });
       }
     });
 
     let total = 0;
-    submission.answers.forEach((a) => { if (typeof a.marksObtained === "number") total += a.marksObtained; });
+    submission.answers.forEach((a) => {
+      if (typeof a.marksObtained === 'number') total += a.marksObtained;
+    });
 
     const quiz = await QuizModel.findById(submission.quiz);
     submission.totalMarks = total;

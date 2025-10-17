@@ -1,6 +1,6 @@
-import { Router } from "express";
-import { QuizController } from "../controllers/quiz.controller";
-import { authenticateJWT } from "../middlewares/authMiddleware";
+import { Router } from 'express';
+import { QuizController } from '../controllers/quiz.controller';
+import { authenticateJWT } from '../middlewares/authMiddleware';
 
 const router = Router();
 
@@ -83,7 +83,7 @@ const router = Router();
  *       400:
  *         description: Bad request
  */
-router.post("/", authenticateJWT(["instructor"]), QuizController.createQuiz);
+router.post('/', authenticateJWT(['instructor']), QuizController.createQuiz);
 
 /**
  * @swagger
@@ -129,7 +129,7 @@ router.post("/", authenticateJWT(["instructor"]), QuizController.createQuiz);
  *       404:
  *         description: Quiz not found
  */
-router.patch("/:id", authenticateJWT(["instructor"]), QuizController.updateQuiz);
+router.patch('/:id', authenticateJWT(['instructor']), QuizController.updateQuiz);
 
 /**
  * @swagger
@@ -156,7 +156,7 @@ router.patch("/:id", authenticateJWT(["instructor"]), QuizController.updateQuiz)
  *       404:
  *         description: Quiz not found
  */
-router.get("/:id", authenticateJWT(["instructor","student"]), QuizController.getQuizById);
+router.get('/:id', authenticateJWT(['instructor', 'student']), QuizController.getQuizById);
 
 /**
  * @swagger
@@ -183,6 +183,10 @@ router.get("/:id", authenticateJWT(["instructor","student"]), QuizController.get
  *               items:
  *                 $ref: '#/components/schemas/Quiz'
  */
-router.get("/course/:courseId", authenticateJWT(["instructor","student"]), QuizController.getQuizzesByCourse);
+router.get(
+  '/course/:courseId',
+  authenticateJWT(['instructor', 'student']),
+  QuizController.getQuizzesByCourse,
+);
 
 export default router;

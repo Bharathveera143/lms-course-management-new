@@ -1,6 +1,6 @@
-import { Router } from "express";
-import { UserController } from "../controllers/user.controller";
-import { authenticateJWT } from "../middlewares/authMiddleware";
+import { Router } from 'express';
+import { UserController } from '../controllers/user.controller';
+import { authenticateJWT } from '../middlewares/authMiddleware';
 
 const router = Router();
 
@@ -41,7 +41,7 @@ const router = Router();
  *       400:
  *         description: Validation error
  */
-router.post("/register", UserController.register);
+router.post('/register', UserController.register);
 
 /**
  * @swagger
@@ -78,7 +78,7 @@ router.post("/register", UserController.register);
  *       401:
  *         description: Invalid credentials
  */
-router.post("/login", UserController.login);
+router.post('/login', UserController.login);
 
 /**
  * @swagger
@@ -154,8 +154,7 @@ router.post("/login", UserController.login);
  *             example:
  *               error: "Server error"
  */
-router.get("/students", authenticateJWT(["admin", "instructor"]), UserController.getAllStudents);
-
+router.get('/students', authenticateJWT(['admin', 'instructor']), UserController.getAllStudents);
 
 /**
  * @swagger
@@ -175,6 +174,6 @@ router.get("/students", authenticateJWT(["admin", "instructor"]), UserController
  *       404:
  *         description: User not found
  */
-router.delete("/:id", authenticateJWT, UserController.deleteUser);
+router.delete('/:id', authenticateJWT, UserController.deleteUser);
 
 export default router;

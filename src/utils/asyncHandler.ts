@@ -1,5 +1,5 @@
 // src/utils/asyncHandler.ts
-import { Request, Response, NextFunction, RequestHandler } from "express";
+import { Request, Response, NextFunction, RequestHandler } from 'express';
 
 export const asyncHandler =
   (fn: RequestHandler) => (req: Request, res: Response, next: NextFunction) =>

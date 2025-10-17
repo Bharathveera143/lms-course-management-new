@@ -8,6 +8,6 @@ export interface CreateReviewDTO {
 }
 
 export interface ModerateReviewDTO {
-  status: "approved" | "rejected";
+  status: 'approved' | 'rejected';
   moderationReason?: string;
 }

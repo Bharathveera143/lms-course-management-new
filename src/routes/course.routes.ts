@@ -1,15 +1,15 @@
-import { Router } from "express";
-import { CourseController } from "../controllers/course.controller";
-import { authenticateJWT } from "../middlewares/authMiddleware";
-import { CertificateController } from "../controllers/certificate.controller";
-import multer, { FileFilterCallback } from "multer";
+import { Router } from 'express';
+import { CourseController } from '../controllers/course.controller';
+import { authenticateJWT } from '../middlewares/authMiddleware';
+import { CertificateController } from '../controllers/certificate.controller';
+import multer, { FileFilterCallback } from 'multer';
 
 const router = Router();
 
 // ------------------ Multer Setup ------------------
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, "uploads/"),
-  filename: (req, file, cb) => cb(null, Date.now() + "-" + file.originalname)
+  destination: (req, file, cb) => cb(null, 'uploads/'),
+  filename: (req, file, cb) => cb(null, Date.now() + '-' + file.originalname),
 });
 
 const upload = multer({ storage });
@@ -51,7 +51,7 @@ const upload = multer({ storage });
  *       404:
  *         description: Course not found or permission denied
  */
-router.patch("/publish", authenticateJWT(["admin", "instructor"]), CourseController.publishCourse);
+router.patch('/publish', authenticateJWT(['admin', 'instructor']), CourseController.publishCourse);
 
 /**
  * @swagger
@@ -81,7 +81,7 @@ router.patch("/publish", authenticateJWT(["admin", "instructor"]), CourseControl
  *       404:
  *         description: Course not found or permission denied
  */
-router.patch("/draft", authenticateJWT(["admin", "instructor"]), CourseController.draftCourse);
+router.patch('/draft', authenticateJWT(['admin', 'instructor']), CourseController.draftCourse);
 
 /**
  * @swagger
@@ -172,17 +172,16 @@ router.patch("/draft", authenticateJWT(["admin", "instructor"]), CourseControlle
  */
 
 router.post(
-  "/",
-  authenticateJWT(["admin", "instructor"]),
+  '/',
+  authenticateJWT(['admin', 'instructor']),
   upload.fields([
-    { name: "thumbnail", maxCount: 1 },
-    { name: "videos" },
-    { name: "pdfs" },
-    { name: "images" },
+    { name: 'thumbnail', maxCount: 1 },
+    { name: 'videos' },
+    { name: 'pdfs' },
+    { name: 'images' },
   ]),
-  CourseController.createCourseWithFiles
+  CourseController.createCourseWithFiles,
 );
-
 
 /**
  * @swagger
@@ -216,7 +215,7 @@ router.post(
  *       200:
  *         description: List of courses
  */
-router.get("/", authenticateJWT(), CourseController.getCourses);
+router.get('/', authenticateJWT(), CourseController.getCourses);
 
 /**
  * @swagger
@@ -237,7 +236,7 @@ router.get("/", authenticateJWT(), CourseController.getCourses);
  *       404:
  *         description: Course not found
  */
-router.get("/:id", CourseController.getCourseById);
+router.get('/:id', CourseController.getCourseById);
 
 /**
  * @swagger
@@ -325,15 +324,15 @@ router.get("/:id", CourseController.getCourseById);
  *         description: "Server error"
  */
 router.put(
-  "/:id",
-  authenticateJWT(["admin", "instructor"]),
+  '/:id',
+  authenticateJWT(['admin', 'instructor']),
   upload.fields([
-    { name: "thumbnail", maxCount: 1 },
-    { name: "videos" },
-    { name: "pdfs" },
-    { name: "images" },
+    { name: 'thumbnail', maxCount: 1 },
+    { name: 'videos' },
+    { name: 'pdfs' },
+    { name: 'images' },
   ]),
-  CourseController.updateCourse
+  CourseController.updateCourse,
 );
 
 /**
@@ -412,7 +411,17 @@ router.put(
  *       500:
  *         description: "Server error"
  */
-router.patch("/:id", authenticateJWT(["admin", "instructor"]), upload.fields([{ name: "thumbnail", maxCount: 1 }, { name: "videos" }, { name: "pdfs" }, { name: "images" },]), CourseController.patchCourse);
+router.patch(
+  '/:id',
+  authenticateJWT(['admin', 'instructor']),
+  upload.fields([
+    { name: 'thumbnail', maxCount: 1 },
+    { name: 'videos' },
+    { name: 'pdfs' },
+    { name: 'images' },
+  ]),
+  CourseController.patchCourse,
+);
 
 /**
  * @swagger
@@ -432,7 +441,7 @@ router.patch("/:id", authenticateJWT(["admin", "instructor"]), upload.fields([{ 
  *       404:
  *         description: Course not found
  */
-router.delete("/:id", authenticateJWT(["admin", "instructor"]), CourseController.deleteCourse);
+router.delete('/:id', authenticateJWT(['admin', 'instructor']), CourseController.deleteCourse);
 
 /**
  * @swagger
@@ -483,7 +492,7 @@ router.delete("/:id", authenticateJWT(["admin", "instructor"]), CourseController
  *                   type: string
  *                   example: Already enrolled
  */
-router.post("/enroll", authenticateJWT(["student"]), CourseController.enrollCourse);
+router.post('/enroll', authenticateJWT(['student']), CourseController.enrollCourse);
 
 /**
  * @swagger
@@ -515,6 +524,6 @@ router.post("/enroll", authenticateJWT(["student"]), CourseController.enrollCour
  *       400:
  *         description: Bad Request
  */
-router.patch( "/complete",authenticateJWT(["student"]),CourseController.completeCourse);
+router.patch('/complete', authenticateJWT(['student']), CourseController.completeCourse);
 
 export default router;

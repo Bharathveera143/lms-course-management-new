@@ -1,7 +1,7 @@
-import { Router } from "express";
-import { CertificateController } from "../controllers/certificate.controller";
-import { authenticateJWT } from "../middlewares/authMiddleware";
-import { CourseController } from "../controllers/course.controller";
+import { Router } from 'express';
+import { CertificateController } from '../controllers/certificate.controller';
+import { authenticateJWT } from '../middlewares/authMiddleware';
+import { CourseController } from '../controllers/course.controller';
 
 const router = Router();
 
@@ -103,7 +103,7 @@ const router = Router();
  *       401:
  *         description: Unauthorized
  */
-router.post("/", authenticateJWT(["admin", "instructor"]), CertificateController.generate);
+router.post('/', authenticateJWT(['admin', 'instructor']), CertificateController.generate);
 
 /**
  * @swagger
@@ -134,7 +134,11 @@ router.post("/", authenticateJWT(["admin", "instructor"]), CertificateController
  *       401:
  *         description: Unauthorized
  */
-router.get("/student/:studentId", authenticateJWT(["admin", "instructor", "student"]), CertificateController.listByStudent);
+router.get(
+  '/student/:studentId',
+  authenticateJWT(['admin', 'instructor', 'student']),
+  CertificateController.listByStudent,
+);
 
 /**
  * @swagger
@@ -163,7 +167,11 @@ router.get("/student/:studentId", authenticateJWT(["admin", "instructor", "stude
  *       401:
  *         description: Unauthorized
  */
-router.get("/:id", authenticateJWT(["admin", "instructor", "student"]), CertificateController.getById);
+router.get(
+  '/:id',
+  authenticateJWT(['admin', 'instructor', 'student']),
+  CertificateController.getById,
+);
 
 /**
  * @swagger
@@ -192,7 +200,11 @@ router.get("/:id", authenticateJWT(["admin", "instructor", "student"]), Certific
  *       401:
  *         description: Unauthorized
  */
-router.patch("/revoke/:code", authenticateJWT(["admin", "instructor"]), CertificateController.revoke);
+router.patch(
+  '/revoke/:code',
+  authenticateJWT(['admin', 'instructor']),
+  CertificateController.revoke,
+);
 
 /**
  * @swagger
@@ -221,7 +233,11 @@ router.patch("/revoke/:code", authenticateJWT(["admin", "instructor"]), Certific
  *       401:
  *         description: Unauthorized
  */
-router.post("/:id/regenerate", authenticateJWT(["admin", "instructor"]), CertificateController.regenerate);
+router.post(
+  '/:id/regenerate',
+  authenticateJWT(['admin', 'instructor']),
+  CertificateController.regenerate,
+);
 
 /**
  * @swagger
@@ -246,7 +262,7 @@ router.post("/:id/regenerate", authenticateJWT(["admin", "instructor"]), Certifi
  *       404:
  *         description: Certificate not found
  */
-router.get("/verify/:code", CertificateController.verifyPage);
+router.get('/verify/:code', CertificateController.verifyPage);
 
 /**
  * @swagger
@@ -283,7 +299,11 @@ router.get("/verify/:code", CertificateController.verifyPage);
  *       404:
  *         description: Certificate not found
  */
-router.get("/download/:id",authenticateJWT(["admin", "instructor", "student"]),CertificateController.download);
+router.get(
+  '/download/:id',
+  authenticateJWT(['admin', 'instructor', 'student']),
+  CertificateController.download,
+);
 
 /**
  * @swagger
@@ -330,10 +350,6 @@ router.get("/download/:id",authenticateJWT(["admin", "instructor", "student"]),C
  *                   type: string
  *                   example: Student not enrolled in this course
  */
-router.patch(
-  "/complete",
-  authenticateJWT(["student"]),
-  CourseController.completeCourse
-);
+router.patch('/complete', authenticateJWT(['student']), CourseController.completeCourse);
 
 export default router;

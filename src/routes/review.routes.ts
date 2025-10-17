@@ -1,9 +1,14 @@
 // src/routes/review.routes.ts
-import { Router } from "express";
-import { ReviewController } from "../controllers/review.controller";
-import { createReviewValidator,getReviewsValidator,idParamValidator,moderateValidator } from "../validation/review.validator";
-import { asyncHandler } from "../utils/asyncHandler";
-import { authenticateJWT } from "../middlewares/authMiddleware";
+import { Router } from 'express';
+import { ReviewController } from '../controllers/review.controller';
+import {
+  createReviewValidator,
+  getReviewsValidator,
+  idParamValidator,
+  moderateValidator,
+} from '../validation/review.validator';
+import { asyncHandler } from '../utils/asyncHandler';
+import { authenticateJWT } from '../middlewares/authMiddleware';
 
 const router = Router();
 
@@ -54,7 +59,7 @@ const router = Router();
  *       400:
  *         description: Validation error
  */
-router.post("/", createReviewValidator, asyncHandler(ReviewController.addReview));
+router.post('/', createReviewValidator, asyncHandler(ReviewController.addReview));
 
 /**
  * @swagger
@@ -89,7 +94,7 @@ router.post("/", createReviewValidator, asyncHandler(ReviewController.addReview)
  *       200:
  *         description: List of course reviews
  */
-router.get("/:courseId", getReviewsValidator, asyncHandler(ReviewController.getReviews));
+router.get('/:courseId', getReviewsValidator, asyncHandler(ReviewController.getReviews));
 
 /**
  * @swagger
@@ -109,7 +114,7 @@ router.get("/:courseId", getReviewsValidator, asyncHandler(ReviewController.getR
  *       404:
  *         description: Review not found
  */
-router.get("/id/:reviewId", idParamValidator, asyncHandler(ReviewController.getById));
+router.get('/id/:reviewId', idParamValidator, asyncHandler(ReviewController.getById));
 
 /**
  * @swagger
@@ -145,7 +150,12 @@ router.get("/id/:reviewId", idParamValidator, asyncHandler(ReviewController.getB
  *       403:
  *         description: Unauthorized access
  */
-router.patch("/id/:reviewId/moderate",authenticateJWT(["admin", "instructor"]),moderateValidator,asyncHandler(ReviewController.moderate));
+router.patch(
+  '/id/:reviewId/moderate',
+  authenticateJWT(['admin', 'instructor']),
+  moderateValidator,
+  asyncHandler(ReviewController.moderate),
+);
 
 /**
  * @swagger
@@ -168,6 +178,11 @@ router.patch("/id/:reviewId/moderate",authenticateJWT(["admin", "instructor"]),m
  *       403:
  *         description: Unauthorized action
  */
-router.delete("/id/:reviewId",authenticateJWT(["admin"]),idParamValidator,asyncHandler(ReviewController.remove));
+router.delete(
+  '/id/:reviewId',
+  authenticateJWT(['admin']),
+  idParamValidator,
+  asyncHandler(ReviewController.remove),
+);
 
 export default router;

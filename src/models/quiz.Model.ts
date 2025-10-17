@@ -1,6 +1,6 @@
-import { Schema, model, Document, Types } from "mongoose";
+import { Schema, model, Document, Types } from 'mongoose';
 
-export type QuestionKind = "mcq" | "coding" | "subjective";
+export type QuestionKind = 'mcq' | 'coding' | 'subjective';
 
 export interface IQuestion {
   _id?: Types.ObjectId;
@@ -27,18 +27,18 @@ export interface IQuiz extends Document {
 const QuestionSchema = new Schema<IQuestion>(
   {
     text: { type: String, required: true },
-    kind: { type: String, enum: ["mcq", "coding", "subjective"], required: true },
+    kind: { type: String, enum: ['mcq', 'coding', 'subjective'], required: true },
     options: [{ type: String }],
     correctOptionIndexes: [{ type: Number }],
     maxMarks: { type: Number, default: 1 },
     metadata: { type: Schema.Types.Mixed },
   },
-  { _id: true }
+  { _id: true },
 );
 
 const QuizSchema = new Schema<IQuiz>(
   {
-    course: { type: Schema.Types.ObjectId, ref: "Course", required: true, index: true },
+    course: { type: Schema.Types.ObjectId, ref: 'Course', required: true, index: true },
     title: { type: String, required: true },
     description: String,
     questions: { type: [QuestionSchema], default: [] },
@@ -46,7 +46,7 @@ const QuizSchema = new Schema<IQuiz>(
     timeLimitMinutes: { type: Number },
     published: { type: Boolean, default: false },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
-export const QuizModel = model<IQuiz>("Quiz", QuizSchema);
+export const QuizModel = model<IQuiz>('Quiz', QuizSchema);

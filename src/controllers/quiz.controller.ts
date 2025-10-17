@@ -1,5 +1,5 @@
-import { Request, Response } from "express";
-import { QuizService } from "../services/quiz.service";
+import { Request, Response } from 'express';
+import { QuizService } from '../services/quiz.service';
 
 export class QuizController {
   static async createQuiz(req: Request, res: Response) {
@@ -14,7 +14,7 @@ export class QuizController {
   static async updateQuiz(req: Request, res: Response) {
     try {
       const quiz = await QuizService.update(req.params.id, req.body);
-      if (!quiz) return res.status(404).json({ message: "Quiz not found" });
+      if (!quiz) return res.status(404).json({ message: 'Quiz not found' });
       res.json(quiz);
     } catch (err: any) {
       res.status(400).json({ message: err.message });
@@ -24,7 +24,7 @@ export class QuizController {
   static async getQuizById(req: Request, res: Response) {
     try {
       const quiz = await QuizService.getById(req.params.id);
-      if (!quiz) return res.status(404).json({ message: "Quiz not found" });
+      if (!quiz) return res.status(404).json({ message: 'Quiz not found' });
       res.json(quiz);
     } catch (err: any) {
       res.status(400).json({ message: err.message });

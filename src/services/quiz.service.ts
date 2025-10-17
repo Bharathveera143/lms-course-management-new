@@ -1,5 +1,5 @@
-import { QuizModel, IQuiz } from "../models/quiz.Model";
-import { Types } from "mongoose";
+import { QuizModel, IQuiz } from '../models/quiz.Model';
+import { Types } from 'mongoose';
 
 type CreateQuizDTO = {
   title: string;

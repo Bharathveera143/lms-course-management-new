@@ -1,7 +1,7 @@
-import { Request, Response } from "express";
-import { CertificateService } from "../services/certificate.service";
-import fs from "fs";
-import path from "path";
+import { Request, Response } from 'express';
+import { CertificateService } from '../services/certificate.service';
+import fs from 'fs';
+import path from 'path';
 
 export class CertificateController {
   static async generate(req: Request, res: Response) {
@@ -38,7 +38,7 @@ export class CertificateController {
     try {
       const { code } = req.params;
       const cert = await CertificateService.revoke(code);
-      res.json({ message: "Certificate revoked", cert });
+      res.json({ message: 'Certificate revoked', cert });
     } catch (err: any) {
       res.status(400).json({ error: err.message });
     }
@@ -48,7 +48,7 @@ export class CertificateController {
     try {
       const { id } = req.params;
       const cert = await CertificateService.regenerate(id);
-      res.json({ message: "Certificate regenerated", cert });
+      res.json({ message: 'Certificate regenerated', cert });
     } catch (err: any) {
       res.status(400).json({ error: err.message });
     }
@@ -70,24 +70,23 @@ export class CertificateController {
 
       // Check if file exists
       if (!fs.existsSync(filePath)) {
-        return res.status(404).json({ error: "Certificate file not found" });
+        return res.status(404).json({ error: 'Certificate file not found' });
       }
 
       // Set headers for file download
-      res.setHeader("Content-Disposition", `attachment; filename="${fileName}"`);
-      res.setHeader("Content-Type", "application/pdf");
+      res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
+      res.setHeader('Content-Type', 'application/pdf');
 
       // Create read stream and pipe to response
       const fileStream = fs.createReadStream(filePath);
       fileStream.pipe(res);
 
-      fileStream.on("error", (err) => {
+      fileStream.on('error', (err) => {
         console.error(err);
-        res.status(500).json({ error: "Error reading certificate file" });
+        res.status(500).json({ error: 'Error reading certificate file' });
       });
     } catch (err: any) {
       res.status(404).json({ error: err.message });
     }
   }
-
 }

@@ -1,6 +1,6 @@
-import { Router } from "express";
-import { AssignmentController } from "../controllers/assignment.controller";
-import { authenticateJWT } from "../middlewares/authMiddleware";
+import { Router } from 'express';
+import { AssignmentController } from '../controllers/assignment.controller';
+import { authenticateJWT } from '../middlewares/authMiddleware';
 
 const router = Router();
 
@@ -68,7 +68,11 @@ const router = Router();
  *       404:
  *         description: Course not found
  */
-router.post("/:courseId",authenticateJWT(["admin", "instructor"]), AssignmentController.createAssignment);
+router.post(
+  '/:courseId',
+  authenticateJWT(['admin', 'instructor']),
+  AssignmentController.createAssignment,
+);
 
 /**
  * @swagger
@@ -109,6 +113,10 @@ router.post("/:courseId",authenticateJWT(["admin", "instructor"]), AssignmentCon
  *       404:
  *         description: Course not found
  */
-router.get("/:courseId",authenticateJWT(["admin","instrcutor","student"]), AssignmentController.getAssignments);
+router.get(
+  '/:courseId',
+  authenticateJWT(['admin', 'instrcutor', 'student']),
+  AssignmentController.getAssignments,
+);
 
 export default router;

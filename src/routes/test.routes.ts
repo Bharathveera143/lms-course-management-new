@@ -1,8 +1,13 @@
 // src/routes/test.routes.ts
-import { Router } from "express";
-import { TestController } from "../controllers/test.controller";
-import { createTestValidator,getByCourseValidator,idParamValidator,updateTestValidator } from "../validation/test.validator";
-import { asyncHandler } from "../utils/asyncHandler";
+import { Router } from 'express';
+import { TestController } from '../controllers/test.controller';
+import {
+  createTestValidator,
+  getByCourseValidator,
+  idParamValidator,
+  updateTestValidator,
+} from '../validation/test.validator';
+import { asyncHandler } from '../utils/asyncHandler';
 
 const router = Router();
 
@@ -107,7 +112,7 @@ const router = Router();
  *       400:
  *         description: Invalid input or validation failed
  */
-router.post("/:courseId", createTestValidator, asyncHandler(TestController.create));
+router.post('/:courseId', createTestValidator, asyncHandler(TestController.create));
 
 /**
  * @swagger
@@ -152,7 +157,7 @@ router.post("/:courseId", createTestValidator, asyncHandler(TestController.creat
  *       400:
  *         description: Invalid input
  */
-router.post("/:courseId/bulk", asyncHandler(TestController.bulkCreate));
+router.post('/:courseId/bulk', asyncHandler(TestController.bulkCreate));
 
 /**
  * @swagger
@@ -205,7 +210,7 @@ router.post("/:courseId/bulk", asyncHandler(TestController.bulkCreate));
  *       400:
  *         description: Invalid courseId
  */
-router.get("/:courseId", getByCourseValidator, asyncHandler(TestController.getByCourse));
+router.get('/:courseId', getByCourseValidator, asyncHandler(TestController.getByCourse));
 
 /**
  * @swagger
@@ -234,7 +239,7 @@ router.get("/:courseId", getByCourseValidator, asyncHandler(TestController.getBy
  *       404:
  *         description: Test not found
  */
-router.get("/id/:testId", idParamValidator, asyncHandler(TestController.getById));
+router.get('/id/:testId', idParamValidator, asyncHandler(TestController.getById));
 
 /**
  * @swagger
@@ -265,7 +270,7 @@ router.get("/id/:testId", idParamValidator, asyncHandler(TestController.getById)
  *       404:
  *         description: Test not found
  */
-router.patch("/id/:testId", updateTestValidator, asyncHandler(TestController.update));
+router.patch('/id/:testId', updateTestValidator, asyncHandler(TestController.update));
 
 /**
  * @swagger
@@ -285,6 +290,6 @@ router.patch("/id/:testId", updateTestValidator, asyncHandler(TestController.upd
  *       404:
  *         description: Test not found
  */
-router.delete("/id/:testId", idParamValidator, asyncHandler(TestController.remove));
+router.delete('/id/:testId', idParamValidator, asyncHandler(TestController.remove));
 
 export default router;

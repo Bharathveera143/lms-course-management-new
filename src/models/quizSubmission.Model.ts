@@ -1,4 +1,4 @@
-import { Schema, model, Document, Types } from "mongoose";
+import { Schema, model, Document, Types } from 'mongoose';
 
 export interface IAnswer {
   questionId: Types.ObjectId;
@@ -33,15 +33,15 @@ const AnswerSchema = new Schema<IAnswer>(
     marksObtained: Number,
     feedback: String,
   },
-  { _id: false }
+  { _id: false },
 );
 
 const QuizSubmissionSchema = new Schema<IQuizSubmission>(
   {
-    quiz: { type: Schema.Types.ObjectId, ref: "Quiz", required: true, index: true },
-    course: { type: Schema.Types.ObjectId, ref: "Course", required: true },
-    enrollment: { type: Schema.Types.ObjectId, ref: "Enrollment", required: true, index: true },
-    student: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
+    quiz: { type: Schema.Types.ObjectId, ref: 'Quiz', required: true, index: true },
+    course: { type: Schema.Types.ObjectId, ref: 'Course', required: true },
+    enrollment: { type: Schema.Types.ObjectId, ref: 'Enrollment', required: true, index: true },
+    student: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     answers: { type: [AnswerSchema], default: [] },
     totalMarks: Number,
     passed: Boolean,
@@ -49,7 +49,7 @@ const QuizSubmissionSchema = new Schema<IQuizSubmission>(
     startedAt: Date,
     finishedAt: Date,
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
-export const QuizSubmissionModel = model<IQuizSubmission>("QuizSubmission", QuizSubmissionSchema);
+export const QuizSubmissionModel = model<IQuizSubmission>('QuizSubmission', QuizSubmissionSchema);

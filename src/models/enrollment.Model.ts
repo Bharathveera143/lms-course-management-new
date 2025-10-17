@@ -1,4 +1,4 @@
-import mongoose, { Schema, Document } from "mongoose";
+import mongoose, { Schema, Document } from 'mongoose';
 
 export interface IEnrollment extends Document {
   student: mongoose.Types.ObjectId;
@@ -9,15 +9,12 @@ export interface IEnrollment extends Document {
 
 const EnrollmentSchema = new Schema<IEnrollment>(
   {
-    student: { type: Schema.Types.ObjectId, ref: "User", required: true },
-    course: { type: Schema.Types.ObjectId, ref: "Course", required: true },
+    student: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+    course: { type: Schema.Types.ObjectId, ref: 'Course', required: true },
     completed: { type: Boolean, default: false },
     complatedAt: Date,
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
-export const EnrollmentModel = mongoose.model<IEnrollment>(
-  "Enrollment",
-  EnrollmentSchema
-);
+export const EnrollmentModel = mongoose.model<IEnrollment>('Enrollment', EnrollmentSchema);

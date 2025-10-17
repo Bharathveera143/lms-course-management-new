@@ -1,14 +1,14 @@
-import express from "express";
-import dotenv from "dotenv";
+import express from 'express';
+import dotenv from 'dotenv';
 dotenv.config();
 
-import AllRoutes from "./routes";
-import { setupSwagger } from "./config/swagger.config";
+import AllRoutes from './routes';
+import { setupSwagger } from './config/swagger.config';
 
 const app = express();
 app.use(express.json());
 
-app.use("/", AllRoutes);
+app.use('/', AllRoutes);
 setupSwagger(app);
 
 export default app;

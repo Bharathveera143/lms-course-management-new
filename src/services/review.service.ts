@@ -1,13 +1,12 @@
 // src/services/review.service.ts
-import mongoose from "mongoose";
-import { ReviewModel,IReview } from "../models/review.Model";
-import { CreateReviewDTO,ModerateReviewDTO } from "../dtos/review.dto";
+import mongoose from 'mongoose';
+import { ReviewModel, IReview } from '../models/review.Model';
+import { CreateReviewDTO, ModerateReviewDTO } from '../dtos/review.dto';
 
 // Optional: if Course model exists and has averageRating/count fields
 let CourseModel: any;
 try {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  CourseModel = require("../models/course.Model").CourseModel;
+  CourseModel = require('../models/course.Model').CourseModel;
 } catch (err) {
   CourseModel = null;
 }
@@ -19,7 +18,7 @@ export class ReviewService {
 
     // Prevent duplicate review per enrollment (application level)
     const exists = await ReviewModel.findOne({ enrollment: enrollmentId });
-    if (exists) throw new Error("A review for this enrollment already exists");
+    if (exists) throw new Error('A review for this enrollment already exists');
 
     const doc = await ReviewModel.create({
       course: new mongoose.Types.ObjectId(courseId),
@@ -28,7 +27,7 @@ export class ReviewService {
       rating,
       title,
       comment,
-      status: "pending",
+      status: 'pending',
     });
 
     // update course aggregates (if CourseModel present)
@@ -36,7 +35,7 @@ export class ReviewService {
       if (CourseModel) await ReviewService.recalculateCourseRating(courseId);
     } catch (e) {
       // swallow so review creation doesn't fail
-      console.warn("Failed to update course rating:", e);
+      console.warn('Failed to update course rating:', e);
     }
 
     return doc;
@@ -46,7 +45,7 @@ export class ReviewService {
     courseId: string,
     page = 1,
     limit = 20,
-    status?: "pending" | "approved" | "rejected"
+    status?: 'pending' | 'approved' | 'rejected',
   ) {
     const skip = (page - 1) * limit;
     const filter: any = { course: new mongoose.Types.ObjectId(courseId) };
@@ -54,7 +53,7 @@ export class ReviewService {
 
     const [items, total] = await Promise.all([
       ReviewModel.find(filter)
-        .populate("student", "name email")
+        .populate('student', 'name email')
         .sort({ createdAt: -1 })
         .skip(skip)
         .limit(limit)
@@ -72,12 +71,12 @@ export class ReviewService {
   }
 
   static async getById(reviewId: string) {
-    return ReviewModel.findById(reviewId).populate("student", "name email");
+    return ReviewModel.findById(reviewId).populate('student', 'name email');
   }
 
   static async moderate(reviewId: string, moderatorId: string, payload: ModerateReviewDTO) {
     const review = await ReviewModel.findById(reviewId);
-    if (!review) throw new Error("Review not found");
+    if (!review) throw new Error('Review not found');
 
     review.status = payload.status;
     review.moderatedBy = new mongoose.Types.ObjectId(moderatorId);
@@ -89,7 +88,7 @@ export class ReviewService {
     try {
       if (CourseModel) await ReviewService.recalculateCourseRating(String(review.course));
     } catch (e) {
-      console.warn("Failed to update course rating:", e);
+      console.warn('Failed to update course rating:', e);
     }
 
     return review;
@@ -101,7 +100,7 @@ export class ReviewService {
       try {
         await ReviewService.recalculateCourseRating(String(deleted.course));
       } catch (e) {
-        console.warn("Failed to update course rating:", e);
+        console.warn('Failed to update course rating:', e);
       }
     }
     return deleted;
@@ -111,11 +110,11 @@ export class ReviewService {
   static async recalculateCourseRating(courseId: string) {
     if (!CourseModel) return;
     const agg = await ReviewModel.aggregate([
-      { $match: { course: new mongoose.Types.ObjectId(courseId), status: "approved" } },
+      { $match: { course: new mongoose.Types.ObjectId(courseId), status: 'approved' } },
       {
         $group: {
-          _id: "$course",
-          avgRating: { $avg: "$rating" },
+          _id: '$course',
+          avgRating: { $avg: '$rating' },
           count: { $sum: 1 },
         },
       },

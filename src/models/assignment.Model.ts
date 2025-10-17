@@ -1,4 +1,4 @@
-import { Schema, model, Types, Document } from "mongoose";
+import { Schema, model, Types, Document } from 'mongoose';
 
 export interface IAssignment extends Document {
   course: Types.ObjectId;
@@ -12,13 +12,13 @@ export interface IAssignment extends Document {
 
 const AssignmentSchema = new Schema<IAssignment>(
   {
-    course: { type: Schema.Types.ObjectId, ref: "Course", required: true, index: true },
+    course: { type: Schema.Types.ObjectId, ref: 'Course', required: true, index: true },
     title: { type: String, required: true },
     description: String,
     dueDate: Date,
     maxMarks: { type: Number, default: 100 },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
-export const AssignmentModel = model<IAssignment>("Assignment", AssignmentSchema);
+export const AssignmentModel = model<IAssignment>('Assignment', AssignmentSchema);
